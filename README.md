@@ -273,7 +273,7 @@ npm run release:check
 
 ## Publish from GitHub Actions
 
-Configure npm trusted publishing for `liangyali/buildify-agent-console`, workflow `cli.yml`, with direct publishing enabled. No npm token is stored in GitHub. Once the package exists and trust is configured, push a stable tag matching the version on main (for example, `v1.0.2` for `1.0.2`). All four macOS and Windows checks must pass before Actions publishes the tested archive. Branch pushes, pull requests and manual runs only verify.
+Store a granular npm access token as the GitHub Actions secret `NPM_TOKEN` on `liangyali/buildify-agent-console`. The token needs **Read and write (publish and stage)** for `buildify-agent-console`, and **Bypass two-factor authentication** if publishing should run without an interactive login. Then push a stable tag matching the version on main (for example, `v1.0.2` for `1.0.2`). All four macOS and Windows checks must pass before Actions publishes the tested archive with `NPM_TOKEN`. Branch pushes, pull requests and manual runs only verify.
 
 ## Troubleshooting
 

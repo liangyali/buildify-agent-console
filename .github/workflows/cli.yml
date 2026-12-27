@@ -55,18 +55,21 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
     concurrency: npm-buildify-agent-console
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          registry-url: https://registry.npmjs.org
       - uses: actions/download-artifact@v4
         with:
           name: verified-package
-      - name: Publish the tested archive to npm using OIDC
+      - name: Publish the tested archive to npm using NPM_TOKEN
         shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           archive="buildify-agent-console-${GITHUB_REF_NAME#v}.tgz"
           test -f "$archive"
-          npm publish "./$archive" --access public --ignore-scripts --provenance --registry=https://registry.npmjs.org/
+          test -n "$NODE_AUTH_TOKEN"
+          npm publish "./$archive" --access public --ignore-scripts --registry=https://registry.npmjs.org/
