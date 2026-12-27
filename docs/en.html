@@ -1,56 +1,9 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manage local coding agents with Buildify Agent Console. Create and test agents in the dashboard and connect 14 engines to your app through one API."><meta property="og:image" content="assets/buildify-agent-console-en.png"><title>Buildify Agent Console · Local agent dashboard</title><link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png"><link rel=icon href="assets/favicon.svg"><link rel=stylesheet href="style.css">
-<link rel="stylesheet" href="architecture.css"><header><div><a class=brand href="#"><img src="assets/logo-full.svg" alt="Buildify">Agent Console</a><nav><a href="#start">Quick start</a><a href="#demo">Dashboard</a><a href="#engines">Engines</a><a href="#arch">Architecture</a></nav><div class="toplinks"><a id="language" lang="zh-CN" hreflang="zh-CN" href="index.html">中文</a><a class=dark href="https://github.com/liangyali/buildify-agent-console">GitHub ↗</a></div></div></header>
-<main><article><div class=hero>
-<h1>One dashboard. <em>Multiple local agents.</em></h1>
-<p>Connect Codex, Claude Code and 12 other engines to your app through one API.</p>
-<div id="start">
-<div class="terminal"><pre>npx --yes buildify-agent-console start</pre><button id="copy" aria-live="polite">Copy</button></div>
-<div class="options"><button id="switchMode">Install globally with npm</button><button id="guideToggle" aria-expanded="false" aria-controls="firstRun">Getting started</button></div>
-</div>
-<div id="firstRun" hidden>
-<div class="requirements">On macOS or Windows, install Node.js 22.13+ and npm, then run the command above in your terminal. <a href="https://www.npmjs.com/package/buildify-agent-console">View on npm ↗</a></div>
-<ol class="steps">
-<li><strong>Open the dashboard</strong>Open the URL printed in your terminal (default <a href="http://127.0.0.1:8787/" target="_blank" rel="noopener">127.0.0.1:8787 ↗</a>) and create a local admin account.</li>
-<li><strong>Connect an engine</strong>Install and sign in to a <a href="#engines">supported CLI</a>. Open Engines to detect the CLI and test the connection.</li>
-<li><strong>Try your first agent</strong>Select New Agent, choose an engine, model and working directory, then save. Select Test chat to send a message.</li>
-</ol>
-</div>
-<picture><source media="(max-width:760px)" srcset="assets/mobile-en.svg"><img src="assets/integration-en.svg" alt="The dashboard and apps connect to Agent Console over AG-UI. Agent Console uses ACP to run Codex, Claude Code or Qwen Code for reviews, debugging or documentation."></picture>
-</div></article>
-<section id=demo><b>01　/　CONSOLE</b><h2>Create and test agents</h2><div id=tabs></div><button id=preview aria-label="Enlarge screenshot"><img id=screen src="assets/home-en.png" alt="Agents"></button><p id=caption></p>
-<div class="guide">
-<details><summary>How do I connect a model provider?</summary>In Providers, select a protocol and enter your base URL and API key. Choose the provider and a compatible model when creating or editing an agent.</details>
-<details><summary>How do I call an agent from my app?</summary>Create a key in API keys and follow the API reference to find your agent ID. Use the key to authenticate your <code>POST /ag-ui</code> request and set <code>forwardedProps.agentId</code> to the ID of the agent you want to run.</details>
-<details><summary>Which files can agents access, and where does my data go?</summary>File access depends on your operating system permissions and the engine’s own restrictions. Agent Console only accepts local connections by default and adds no sandbox. When you use a cloud model, your requests go to the model provider.</details>
-</div></section>
-<section id=engines><b>02　/　ENGINES</b><h2>14 local engines</h2><p>Install and sign in to the command-line tools (CLIs) you want to use. Agent Console detects them on your machine. Each card lists the launch command and supported model protocols.</p><div id=grid></div></section>
-<section id="arch">
-<b>03　/　ARCHITECTURE</b>
-<h2>Which models work with each engine?</h2>
-<p>The engine (harness) manages conversations and calls tools. The model reasons and generates replies. Pick a task, then change the engine or model to see how the configuration and request flow change.</p>
-<div class="composer">
-<div class="presets" role="group" aria-label="Example configurations"></div>
-<div class="recipe">
-<label>01　Engine<img id="engineIcon" alt=""><select id="harness" aria-label="Select engine"></select><span>Local harness</span></label>
-<div>＋</div>
-<label>02　Model<img id="modelIcon" alt=""><select id="model" aria-label="Select model"></select><span id="protocol"></span></label>
-<div>＋</div>
-<label>03　Task and tools<svg viewBox="0 0 32 32" fill="none" stroke="#087569" stroke-width="2.4" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24"/><g fill="white"><circle cx="11" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="13" cy="24" r="3"/></g></svg><select id="task" aria-label="Select task"></select><span id="tools"></span></label>
-<div>＝</div>
-<div class="result" aria-live="polite"><small>Agent preview</small><h3 id="role"></h3><div id="pair"></div><div id="goal"></div></div>
-</div>
-<span id="note"></span>
-</div>
-<h3 class="routeTitle">How does a request reach this agent?</h3>
-<div class="route">
-<div>Dashboard or app<span>Specify agentId</span></div><strong>AG-UI</strong>
-<div>Agent Console<span>Settings and sessions</span></div><strong>ACP</strong>
-<div id="runtime"></div><strong id="transport"></strong><div id="inference"></div>
-</div>
-<div class="back">Agent Console streams replies, tool calls and permission requests back to your app over server-sent events (SSE).</div>
-<div class=cols><div><h3>Switch agents</h3>Save your agents in the dashboard. Change the agent ID in your request to switch tasks without writing a separate integration for each engine.</div><div><h3>Choose tools by task</h3>Two agents can share an engine and model. Give a code reviewer a checklist and connect a debugging agent to your logs.</div><div><h3>Continue a conversation</h3>Reuse threadId while a session is active. After the engine exits, pass historyId to append new replies to the same local chat history.</div></div>
-</section>
-</main>
-<footer><img src="assets/logo-full.svg" alt="Buildify" width="116"><a href="assets/buildify-agent-console-en.png" download>Download overview ↓</a><a href="assets/LICENSE">MIT License</a> <a href="#">Back to top ↑</a></footer>
-<dialog><button aria-label="Close">×</button><img alt="Dashboard screenshot"></dialog>
-<script src="site.js?v=console-101"></script><script src="architecture.js"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=./">
+<link rel="canonical" href="./">
+<title>Buildify Agent Console</title>
+<script>location.replace('./'+location.hash)</script>
+<p><a href="./">Buildify Agent Console</a></p>
+</html>
