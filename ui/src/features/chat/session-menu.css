@@ -1,0 +1,26 @@
+.chat-history-group .session-row{display:flex;align-items:center;gap:5px;min-width:0}
+.chat-history-group .chat-history-item{min-width:0;flex:1}
+.chat-history-head .chat-history-new{flex:1;min-width:0}
+.chat-history-head .chat-archives,.chat-history .session-more{
+ flex:none;width:auto;height:34px;gap:7px;border:0;border-radius:8px;
+ padding:0 9px;background:transparent;color:var(--muted);font-size:12px
+}
+.chat-history-head .chat-archives[aria-pressed=true],.chat-history .session-more[data-state=open],
+.chat-history-head .chat-archives:hover,.chat-history .session-more:hover{background:var(--hover);color:var(--ink)}
+/* Keep menu labels on one line while leaving space around each action. */
+.session-menu{
+ z-index:18;background:var(--card);border:1px solid var(--line);border-radius:14px;
+ box-shadow:0 8px 26px #0002;padding:8px;min-width:min(220px,calc(100vw - 24px));
+ max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto
+}
+.session-menu [role=menuitem]{
+ display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:9px;
+ font-size:14px;line-height:21px;color:var(--ink);cursor:pointer;outline:none;user-select:none
+}
+.session-menu [role=menuitem]+[role=menuitem]{margin-top:3px}
+.session-menu [role=menuitem] svg{width:17px;height:17px;flex:none;color:var(--muted)}
+.session-menu [data-highlighted]{background:var(--hover)}
+.session-menu [data-highlighted] svg{color:inherit}
+.session-menu [data-disabled]{opacity:.42;cursor:default}
+.session-menu-line{height:1px;margin:7px 10px;background:var(--line)}
+@media(pointer:coarse){.session-menu [role=menuitem]{min-height:46px}.chat-history .session-more{min-height:40px}}

@@ -1,0 +1,30 @@
+#arch>p{max-width:820px}
+.composer{background:linear-gradient(120deg,#f3f0fa,#e1f6f3);padding:28px;border-radius:24px;margin:32px 0 42px}
+.presets{display:flex;gap:6px;margin-bottom:22px}
+.presets button{border-radius:8px;font-size:14px;color:#625f77;padding:7px 12px}
+.recipe,.route{display:grid;align-items:center;grid-template-columns:1fr 4% 1fr 4% 1fr 4% 1.14fr;text-align:center;color:#087569;font-size:24px}
+.recipe label,.result{display:flex;flex-direction:column;justify-content:center;text-align:left;background:white;border-radius:16px;padding:20px;min-height:210px;color:#756e89;font-size:14px;min-width:0}
+.recipe img,.recipe svg{width:36px;height:36px;margin:20px 0 10px}
+.recipe select{width:100%;font-family:inherit;font-weight:600;font-size:17px;color:#211e30;background:white;border:none;border-bottom:1px solid #e8e4f5;padding:6px 0;cursor:pointer}
+.result{background:linear-gradient(135deg,#312842,#130c20);color:#e1dbff}
+.result small{background:none;color:#5eead4;border:0;padding:0;letter-spacing:2px}
+.result h3{color:white;font-size:21px;margin:8px 0 0}
+#goal{margin-top:12px;border-top:1px solid #ffffff30;padding-top:10px;font-size:13px}
+#note{margin-top:18px}
+.routeTitle{font-size:23px}
+.route{grid-template-columns:1fr 10% 1fr 10% 1fr 10% 1fr;color:#211e30;font-size:16px;font-weight:600;margin-top:24px}
+.route>div{border:1px solid #ded9f3;border-radius:14px;padding:20px 4px}
+.route span{font-weight:400}
+.route strong{color:#087569;font-size:12px;position:relative;padding-bottom:12px}
+.route strong:after{content:'';position:absolute;inset:auto 0 0;height:9px;background:#35a998;clip-path:polygon(0 43%,92% 43%,92% 0,100% 50%,92% 100%,92% 57%,0 57%)}
+.back{text-align:center;background:#f7f6fc;color:#615b75;padding:12px;border-radius:10px;margin-top:16px;font-size:14px}
+@media(max-width:1050px){
+.recipe,.route{display:flex;flex-direction:column}
+.recipe label,.result,.route>div{width:100%;min-height:0}
+.recipe label{display:grid;grid-template-columns:48px 1fr;align-items:center;padding:14px}
+.recipe img,.recipe svg{grid-row:1/4;grid-column:1;margin:0}
+.recipe select,.recipe span{grid-column:2}
+.route strong{padding:10px 0}
+.route strong:after{content:' ↓';position:static;background:none;clip-path:none}
+.composer{padding:14px}.presets{justify-content:space-between;margin-bottom:14px}.presets button{padding:7px 4px;font-size:12px}
+}

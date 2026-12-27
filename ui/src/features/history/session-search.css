@@ -1,0 +1,18 @@
+.workspace .session-search{
+ flex-direction:row;align-items:center;gap:8px;
+ height:34px;padding:0 10px;border-radius:9px;font-weight:400
+}
+.session-search>svg{flex:none}
+.workspace .session-search input{
+ flex:1;min-width:0;height:100%;padding:0;line-height:20px;
+ font-size:13px;font-weight:400;outline:none
+}
+.workspace .session-search input::placeholder{color:var(--muted)}
+.workspace .session-search+.square{
+ flex:none;width:34px;height:34px;color:var(--muted);border-radius:9px
+}
+.workspace .session-search+.square:hover{background:var(--hover);color:var(--ink)}
+@media(max-width:860px){
+ .workspace .session-search,.workspace .session-search+.square{height:40px}
+ .workspace .session-search+.square{width:40px}
+}

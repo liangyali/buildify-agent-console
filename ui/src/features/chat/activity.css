@@ -1,0 +1,68 @@
+.activity{width:100%;min-width:0;margin:0 0 14px;font-size:13px}
+.activity-head{display:flex;align-items:center;gap:7px;margin:0 0 6px;color:var(--muted);font-size:12px;font-weight:550}
+.activity-head b{color:#b14425;font-weight:550}
+.activity ol{padding:0;list-style:none;margin:0;display:grid;gap:1px;max-height:280px;overflow:auto}
+.activity li,.activity .plan-line{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+.activity li{flex-direction:column;align-items:stretch;padding:0;border:0;background:transparent}
+.activity li.thought,.activity li.thought svg{flex-direction:row;align-items:center;color:var(--muted)}
+.activity li.thought{padding:3px 2px 6px;font-size:12px;font-weight:500}
+.activity li.thought small{margin-left:2px;font-variant-numeric:tabular-nums}
+.activity .step-toggle{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:5px 6px;border:0;border-radius:8px;background:transparent;box-shadow:none;color:var(--ink);font:inherit;font-weight:550;text-align:left}
+.activity .step-toggle:hover:not(:disabled),.activity .step-toggle:focus-visible{background:#f3f4f7;color:var(--ink)}
+.activity .step-toggle:disabled{cursor:default;opacity:1}
+.activity .step-toggle svg{flex:none;color:#8b90a0;margin:0}
+.activity .step-toggle svg.open{transform:rotate(180deg)}
+.activity .step-toggle span{flex:none}
+.activity .step-toggle code{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:450 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.activity .step-toggle small{margin-left:auto;flex:none;color:var(--muted);font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}
+.activity .step-body{flex:1;min-width:0;margin:0 0 6px 29px}
+.activity li svg{flex:none}
+.activity .step-info{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:2px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.activity .plan-line{margin-top:4px;color:var(--body)}
+.activity li.completed .step-toggle svg:first-child{color:#6b7285}
+.activity .failed,.activity .denied,.activity li.failed .step-toggle svg,.activity li.denied .step-toggle svg{color:#b14425}
+.activity .in_progress,.activity li.in_progress .step-toggle svg:first-child,.activity li.thought.in_progress svg{color:var(--accent)}
+.permission{margin:6px 16px 10px;padding:12px 14px;background:#fffbf2;border:1px solid #efd6a5;border-radius:14px;max-height:46%;overflow:auto;flex:none;overflow-wrap:anywhere}
+.permission [role=status]{display:flex;align-items:center;gap:7px;color:#8f510f;font-weight:600}
+.permission-body{display:grid;gap:3px;margin:6px 0 10px;grid-template-columns:minmax(0,1fr)}
+.permission-body strong{font-size:13px;font-weight:550;white-space:pre-wrap}
+.permission-body small{color:#736349}
+.permission-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.permission-actions button{padding:7px 14px;font-size:13px;white-space:normal}
+.tool-parameters{margin-top:4px;max-width:100%;min-width:0;font-size:12px}
+.tool-parameters summary{display:flex;align-items:center;gap:5px;color:var(--muted);list-style:none;white-space:nowrap;min-width:0}
+.tool-parameters summary::-webkit-details-marker{display:none}
+.tool-parameters summary svg{flex:none;margin:0;transform:rotate(-90deg)}
+.tool-parameters[open] summary svg{transform:none}
+.tool-parameters summary code{margin-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:12px/1.6 ui-monospace,monospace}
+.tool-parameters[open] summary code{display:none}
+.tool-parameters dl{margin:6px 0 0;background:#f7f8fb;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:180px}
+.tool-parameters dl>div{display:grid;grid-template-columns:minmax(62px,25%) 1fr;gap:9px;padding:6px 9px;font:12px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.tool-parameters dl>div+div{border-top:1px solid var(--line)}
+.tool-parameters dt{color:var(--muted)}
+.tool-parameters dd{margin:0;white-space:pre-wrap;min-width:0}
+.tool-param-list{margin:6px 0 0;background:#f7f8fb;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:180px}
+.tool-param-list>div{display:grid;grid-template-columns:minmax(62px,25%) 1fr;gap:9px;padding:6px 9px;font:12px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.tool-param-list>div+div{border-top:1px solid var(--line)}
+.tool-param-list dt{color:var(--muted)}
+.tool-param-list dd{margin:0;white-space:pre-wrap;min-width:0}
+
+.bubble .activity{margin:14px 0;line-height:1.55;white-space:normal}
+.bubble .activity:first-child{margin-top:0}
+.bubble .activity:last-child{margin-bottom:0}
+.bubble .activity .activity-summary{
+ display:flex;align-items:center;gap:7px;background:transparent;color:var(--muted);
+ font-size:13px;font-weight:500;padding:5px 2px;border:0;box-shadow:none
+}
+.bubble .activity .activity-summary:hover{color:var(--ink)}
+.activity-summary[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.bubble .activity ol{grid-template-columns:minmax(0,1fr)}
+.bubble .activity li{min-width:0;gap:3px}
+.bubble .activity .step-toggle{padding:4px 2px;font-weight:450}
+.bubble .activity li.completed .step-toggle{color:var(--muted)}
+.bubble .activity .step-body{border-left:1px solid var(--line);margin-left:9px;padding-left:14px}
+.chat-studio .bubble .activity+.md-reply:last-child{margin-top:20px}
+.permission .permission-remember{display:flex;align-items:flex-start;gap:8px;margin:10px 0 12px;cursor:pointer;font-size:13px;font-weight:550}
+.permission-remember input{width:15px;height:15px;margin:2px 0 0;accent-color:currentColor;flex:none}
+.permission-remember small{display:block;font-weight:400;margin-top:3px;opacity:.82}
+.chat-mode .restore-ask{font-size:12px;padding:5px 9px;white-space:normal}

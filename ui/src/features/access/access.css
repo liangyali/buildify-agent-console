@@ -1,0 +1,97 @@
+.sign-in{min-height:100dvh;padding:32px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 15%,#fefeff,transparent 58%),linear-gradient(120deg,#edeaff,#f5f6ff 55%,#e0f8f6);position:relative;isolation:isolate}
+.sign-art{position:absolute;inset:auto 0 0;height:43%;z-index:-1;overflow:hidden}
+.sign-art .sky{width:100%;mask-image:linear-gradient(transparent,#000);opacity:.7}
+.sign-panel{width:min(100%,416px);padding:36px 36px 26px;background:#fffffffa;border:1px solid white;box-shadow:0 24px 80px #322b711a,0 1px 5px #342d650b;border-radius:26px}
+.sign-brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;letter-spacing:-.6px;margin-bottom:32px}
+.sign-brand img{width:42px}
+.sign-panel h1{font-size:25px;margin-bottom:6px}
+.sign-panel>small{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:24px}
+.credentials{display:grid;gap:16px;margin-top:24px}
+.modal .credentials{padding:24px;margin:0;overflow:auto}
+.credentials label{display:grid;gap:6px;font-weight:550;font-size:13px}
+.credentials input{font-size:14px;font-weight:400;padding:11px 13px}
+.credentials .primary{margin-top:5px;height:44px}
+.workspace-bar{position:sticky;top:0;z-index:4;height:68px;background:#ffffffed;backdrop-filter:blur(16px);box-shadow:0 3px 14px #28234904;gap:12px}
+.workspace-bar>.square{width:34px;height:34px;border:1px solid var(--line);border-radius:11px;background:white}
+.workspace-bar>.square:hover{background:var(--tint);border-color:#d6d1fc}
+.crumbs,.crumbs strong,.sync-state,.account summary,.key-heading,.key-identity,.key-scope,.key-actions,.new-key,.new-key>div,.secret-notice{display:flex;align-items:center;gap:8px}
+.crumbs{gap:10px;white-space:nowrap}
+.crumbs strong{font-size:14px;font-weight:600}
+.crumbs strong svg{color:var(--accent)}
+.crumbs>svg{color:#adb1c2}
+.sync-state{margin-left:auto;color:#687086;font-size:12px;gap:7px;white-space:nowrap}
+.sync-state i{box-shadow:0 0 0 3px #def7ee}
+.sync-state.pending i{background:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.sync-state.failed i{background:#d3762b;box-shadow:0 0 0 3px #ffefdc}
+.account{position:relative;margin-left:4px;padding-left:14px;border-left:1px solid var(--line);color:var(--ink)}
+.account summary{list-style:none;padding:3px 9px 3px 3px;border-radius:22px;gap:9px;font-weight:600}
+.account summary::-webkit-details-marker{display:none}
+.account summary:hover,.account details[open] summary{background:#f4f3fc}
+.account summary b{display:grid;place-items:center;background:linear-gradient(140deg,#8170ee,#5540c8);box-shadow:inset 0 0 0 1px #584ac533;color:white;border-radius:50%;width:32px;height:32px;text-transform:uppercase}
+.account summary span{max-width:125px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account summary svg{color:var(--muted);transition:transform .15s}
+.account details[open] summary svg{transform:rotate(180deg)}
+.account .popup{position:absolute;right:0;top:calc(100% + 10px);width:208px;border-radius:16px;padding:7px;box-shadow:0 12px 36px #24204d1a}
+.account-title{display:grid;padding:9px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:5px;overflow-wrap:anywhere}
+.account-title strong{font-size:14px}
+.account-title span{font-size:12px;color:var(--muted)}
+.account button{border:0;width:100%;justify-content:flex-start;gap:10px}
+.account button:hover{background:var(--tint)}
+.account button:last-child{color:#ab4436}
+.key-panel{margin:22px 0;background:white;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 12px #24204d03;container-type:inline-size}
+.key-heading{justify-content:space-between;padding:20px 24px;gap:15px}
+.key-heading p,.no-keys p,.secret-notice p{font-size:13px;margin-top:4px}
+.key-quota{display:grid;gap:6px;min-width:100px;font-size:12px;color:#686e85;font-variant-numeric:tabular-nums}
+.key-quota b{color:var(--ink)}
+.key-quota progress{width:100%;height:4px;border:none;border-radius:4px;background:#ececf6;accent-color:var(--accent)}
+.key-quota progress::-webkit-progress-bar{background:#ececf6;border-radius:4px}
+.key-quota progress::-webkit-progress-value{background:var(--accent);border-radius:4px}
+.key-line,.key-columns{display:grid;grid-template-columns:minmax(178px,1.3fr) minmax(110px,1fr) minmax(115px,.9fr) 76px 115px;gap:14px;align-items:center;border-top:1px solid var(--line);padding:17px 24px;overflow-wrap:anywhere;font-size:13px}
+.key-columns{background:#f8f9fd;color:#697188;font-size:12px;padding-block:10px;font-weight:500}
+.key-columns span:last-child{text-align:right;padding-right:10px}
+.key-line:last-child{border-radius:0 0 18px 18px}
+.key-line:hover{background:#fbfbff}
+.key-identity{gap:11px;min-width:0}
+.key-identity>span,.no-keys>svg{flex:none;display:grid;place-items:center;background:#f0edff;color:#6751d8;width:36px;height:36px;border-radius:11px}
+.key-identity strong{font-size:14px;font-weight:600}
+.key-identity code{display:block;color:#656c85;font:12px/1.5 ui-monospace,monospace;margin-top:3px}
+.key-identity code span{color:#a7adbf;margin-left:4px;letter-spacing:1px}
+.key-scope,.key-dates{color:#444b63}
+.key-scope svg{color:#797f9a}
+.key-dates{font-variant-numeric:tabular-nums}
+.key-dates small{display:block;margin-top:3px}
+.key-state{display:inline-flex;align-items:center;justify-self:start;gap:6px;font-size:12px;white-space:nowrap;border-radius:20px;padding:3px 9px;color:#667085;background:#f0f2f6}
+.key-state.enabled{color:#157254;background:#e6f8f0}
+.key-state.expired{color:#9e5319;background:#fff2df}
+.key-state i{background:currentColor}
+.key-actions{justify-content:flex-end;gap:5px}
+.key-actions button{padding:5px 8px;font-size:12px;border-radius:8px;gap:4px}
+.key-actions button:last-child{color:#b44545;border-color:transparent;background:transparent}
+.key-actions button:last-child:hover{background:#fff0f0}
+.new-key{padding:14px 16px;justify-content:space-between;background:#f7f7ff;border:1px solid #e1dffa;border-radius:12px;overflow-wrap:anywhere}
+.new-key code{font:13px/1.7 ui-monospace,monospace;color:#393063;user-select:all}
+.new-key>div{flex:none}
+.new-key .clip{background:white;border:1px solid var(--line);color:var(--accent);padding:7px 10px}
+.secret-notice{align-items:flex-start;color:#383e58;gap:10px}
+.secret-notice svg{color:var(--accent)}
+.no-keys{display:grid;justify-items:center;text-align:center;padding:26px 15px 32px;border-top:1px solid var(--line)}
+.no-keys>svg{width:44px;height:44px;padding:11px;margin-bottom:10px}
+@container(max-width:725px){
+ .key-columns{display:none}
+ .key-line{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:16px}
+ .key-heading{padding:16px}
+ .key-heading p{font-size:12px}
+ .key-identity{grid-area:1/1}
+ .key-state{grid-area:1/2;justify-self:end}
+ .scope-cell{grid-area:2/1/3/3}
+ .key-dates{grid-area:3/1;font-size:12px}
+ .key-actions{grid-area:3/2}
+ .key-quota{min-width:86px}
+}
+@media(max-width:860px){.workspace-bar{height:56px;gap:9px}.account summary span{display:none}.account{padding-left:8px}.account summary{padding:0;gap:4px}.sign-panel{padding:26px 22px}.account summary b{height:30px;width:30px}}
+@media(max-width:680px){.crumbs>span,.crumbs>svg{display:none}.new-key{align-items:stretch;flex-direction:column}.new-key>div{justify-content:flex-end}.workspace-bar>.square{width:30px;height:30px}.sync-state{font-size:11px}}
+@media(max-width:370px){.sync-state{font-size:0;gap:0}.account summary svg{display:none}}
+.grant{display:flex;flex-direction:row;align-items:center;gap:6px;cursor:pointer;font-weight:500}
+.grant input{width:15px;height:15px;margin:0;accent-color:var(--accent);flex:none}
+.scope-cell .grant{font-size:12px;margin-top:6px;color:#686e85}
+.scope-cell .grant:has(:checked){color:var(--accent)}

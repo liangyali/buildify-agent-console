@@ -1,0 +1,35 @@
+.mascot svg{display:block;width:100%;height:100%}
+.mascot{grid-template:100% / 100%;--phase:-.4s;--avatar-bg:#f4f0fb}
+.mascot.code{--avatar-bg:#f4f0fb}
+.mascot.orbit{--avatar-bg:#eaf4fc}
+.mascot.case{--avatar-bg:#fbf3e8}
+.mascot.bot{--avatar-bg:#eaf7f5}
+.mascot.pen{--avatar-bg:#fbeff4}
+.mascot.chart{--avatar-bg:#eef0fb}
+.mascot.star{--avatar-bg:#fbf1ea}
+.mascot.leaf{--avatar-bg:#eef6ea}
+.mascot.orbit,.mascot.pen{--phase:-1.9s}
+.mascot.case,.mascot.chart{--phase:-3.2s}
+.mascot.bot,.mascot.leaf{--phase:-2.6s}
+.mascot .pet-body,.pet-eyes,.pet-accent,.pet-glint{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+ .mascot .pet-body{animation:pet-bob 3.8s ease-in-out var(--phase) infinite}
+ .mascot .pet-eyes{animation:pet-blink 5.2s ease-in-out var(--phase) infinite}
+ .mascot .pet-accent{animation:pet-wiggle 2.8s ease-in-out var(--phase) infinite;transform-origin:center bottom}
+ .mascot .pet-glint{animation:pet-twinkle 3s ease-in-out var(--phase) infinite}
+ .agent-card:hover .pet-body,.presets button:is(:hover,:focus-visible) .pet-body,.identity .pet-body{animation:pet-hello .65s ease-in-out}
+ .by .mascot *,.related .mascot *{animation:none}
+}
+@keyframes pet-bob{50%{transform:translateY(-2px) rotate(2deg)}}
+@keyframes pet-blink{0%,44%,49%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.08)}}
+@keyframes pet-wiggle{25%{transform:rotate(11deg)}75%{transform:rotate(-11deg)}}
+@keyframes pet-twinkle{50%{transform:scale(.45) rotate(45deg);opacity:.4}}
+@keyframes pet-hello{30%{transform:translateY(-3px) rotate(-8deg)}70%{transform:rotate(6deg)}}
+[data-theme="dark"] .mascot.code{--avatar-bg:#2c2840}
+[data-theme="dark"] .mascot.orbit{--avatar-bg:#243140}
+[data-theme="dark"] .mascot.case{--avatar-bg:#3a3126}
+[data-theme="dark"] .mascot.bot{--avatar-bg:#243632}
+[data-theme="dark"] .mascot.pen{--avatar-bg:#3a2c33}
+[data-theme="dark"] .mascot.chart{--avatar-bg:#2a2e40}
+[data-theme="dark"] .mascot.star{--avatar-bg:#3a3028}
+[data-theme="dark"] .mascot.leaf{--avatar-bg:#2a342c}

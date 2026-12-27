@@ -1,0 +1,13 @@
+.language-picker {
+  position:relative;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
+  flex:none;padding:0 10px;height:34px;border:1px solid var(--line);border-radius:11px;
+  background:white;color:#534975;font:600 12px/1 system-ui;letter-spacing:0;
+}
+.language-picker:hover,.language-picker:focus-within {background:var(--tint);border-color:#a197ef}
+.language-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sign-brand .language-picker {margin-left:auto}
+@media(max-width:680px){
+  .workspace-bar .language-picker {width:30px;height:30px;padding:0}
+  .workspace-bar .language-picker span,.workspace-bar .sync-state {display:none}
+  .workspace-bar .crumbs {margin-right:auto;min-width:0}
+}

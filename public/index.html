@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/brand.png"><title>Agent Console</title>
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('agent-studio.theme');
+    var dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    var theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script>
+</head>
+<body><div id="root"><div class="empty" role="status">Agent Console…</div></div></body>
+</html>

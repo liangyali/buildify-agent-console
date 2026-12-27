@@ -1,0 +1,72 @@
+name: Agent Console CLI
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Require a stable tag matching the package on main
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: bash
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node -e "const pkg=require('./package.json'); if(pkg.name !== 'buildify-agent-console' || !/^\d+\.\d+\.\d+$/.test(pkg.version) || process.env.GITHUB_REF_NAME !== 'v'+pkg.version) throw Error('Expected v'+pkg.version)"
+      - run: npm ci --ignore-scripts
+      - run: npm --prefix ui ci
+      - run: npm run release:check
+      - run: npm install --offline --global ./dist/buildify-agent-console-*.tgz
+        shell: bash
+      - run: buildify-agent-console --version
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'macos-latest' && matrix.node == 24 && github.event_name == 'push' && github.ref_type == 'tag'
+        with:
+          name: verified-package
+          path: dist/buildify-agent-console-*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: github.repository == 'liangyali/buildify-agent-console' && github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    concurrency: npm-buildify-agent-console
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-package
+      - name: Publish the tested archive to npm using OIDC
+        shell: bash
+        run: |
+          archive="buildify-agent-console-${GITHUB_REF_NAME#v}.tgz"
+          test -f "$archive"
+          npm publish "./$archive" --access public --ignore-scripts --provenance --registry=https://registry.npmjs.org/

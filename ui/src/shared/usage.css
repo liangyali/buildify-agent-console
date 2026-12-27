@@ -1,0 +1,37 @@
+.token-stats{font:12px/1.55 system-ui;color:#66718a;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.token-turn{margin:10px 0 6px;padding:9px 12px;width:100%;background:#f8f9fd;border:1px solid #e8eaf4;border-radius:12px}
+.token-turn.sparse{width:auto;padding:0;background:transparent;border:0}
+.token-stats :is(strong,b){font-size:inherit;font-weight:600;color:#35415c}
+.token-stats strong,.token-metrics span,.token-window,.token-metrics,.token-summary summary{display:flex;align-items:center;gap:6px}
+.token-stats strong{color:#5943bc}
+.token-stats.sparse strong{color:inherit;font-weight:500}
+.token-metrics{gap:7px 18px;flex-wrap:wrap}
+.token-metrics span{flex-wrap:wrap;gap:4px}
+.token-metrics .inputTokens svg{color:#3673c6}
+.token-metrics .outputTokens svg{color:#078568}
+.token-metrics .cachedReadTokens svg,.token-metrics .cachedWriteTokens svg{color:#8060bf}
+.token-window{--meter:#7863dc;margin-top:8px;gap:10px;border-top:1px solid #e6e9f4;padding-top:8px;flex-wrap:wrap}
+.token-window[data-level=medium]{--meter:#b76910}
+.token-window[data-level=high]{--meter:#c5394b}
+.token-window progress{appearance:none;flex:1 1 36px;min-width:24px;width:0;height:6px;overflow:hidden;border:0;border-radius:8px;background:#e5e8f4;accent-color:var(--meter)}
+.token-window progress::-webkit-progress-bar{background:#e5e8f4}
+.token-window progress::-webkit-progress-value{background:var(--meter);border-radius:8px}
+.token-window progress::-moz-progress-bar{background:var(--meter);border-radius:8px}
+.token-window em{color:var(--meter);font-style:normal;font-weight:650}
+.token-summary{background:#f7f7fd;margin:0;padding:8px 20px;border-bottom:1px solid var(--line);flex:none}
+.token-summary summary{gap:10px;list-style:none}
+.token-summary summary::-webkit-details-marker{display:none}
+.token-summary summary>svg{margin-left:auto;flex:none}
+.token-summary[open] summary>svg{transform:rotate(180deg)}
+.token-summary[open] .token-metrics{margin-top:7px}
+.history-entry .token-count{color:#585ab1;font-variant-numeric:tabular-nums}
+@media(max-width:550px){
+ .token-stats{font-size:11px}
+ .token-summary{padding:7px 13px}
+ .token-turn{padding:8px 10px}
+ .token-turn .token-metrics strong{width:100%}
+ .token-metrics{gap:5px 12px}
+ .token-window{gap:4px 8px}
+ .token-window progress{order:1;flex-basis:100%}
+ .token-window span:first-child{margin-right:auto}
+}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Buildify Agent Console 支持 Codex、Claude Code 等 14 种引擎。在 Web 控制台创建和调试本地 Agent，通过同一套 API 接入你的应用。"><meta property="og:image" content="assets/buildify-agent-console.png"><title>Buildify Agent Console · 本地 Agent 控制台</title><link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png"><link rel=icon href="assets/favicon.svg"><link rel=stylesheet href="style.css">
+<link rel="stylesheet" href="architecture.css"><header><div><a class=brand href="#"><img src="assets/logo-full.svg" alt="Buildify">Agent Console</a><nav><a href="#start">快速开始</a><a href="#demo">控制台预览</a><a href="#engines">引擎列表</a><a href="#arch">项目架构</a></nav><div class="toplinks"><a id="language" lang="en" hreflang="en" href="en.html">English</a><a class=dark href="https://github.com/liangyali/buildify-agent-console">GitHub ↗</a></div></div></header>
+<main><article><div class=hero>
+<h1>一个控制台，<em>管理多个本地 Agent</em></h1>
+<p>支持 Codex、Claude Code 等 14 种引擎，用同一套 API 接入你的应用。</p>
+<div id="start">
+<div class="terminal"><pre>npx --yes buildify-agent-console start</pre><button id="copy" aria-live="polite">复制命令</button></div>
+<div class="options"><button id="switchMode">用 npm 全局安装</button><button id="guideToggle" aria-expanded="false" aria-controls="firstRun">首次使用指南</button></div>
+</div>
+<div id="firstRun" hidden>
+<div class="requirements">在 macOS 或 Windows 上安装 Node.js 22.13+ 和 npm，然后在终端运行上方命令。<a href="https://www.npmjs.com/package/buildify-agent-console">查看 npm 包 ↗</a></div>
+<ol class="steps">
+<li><strong>打开控制台</strong>打开终端中显示的网址（默认 <a href="http://127.0.0.1:8787/" target="_blank" rel="noopener">127.0.0.1:8787 ↗</a>），创建本地管理员。</li>
+<li><strong>连接引擎</strong>安装并登录<a href="#engines">引擎的命令行工具</a>，再到「引擎管理」检测引擎并测试连接。</li>
+<li><strong>创建并调试</strong>点击「新建 Agent」，选择引擎、模型和工作目录。保存后点击「调试」，发送第一条消息。</li>
+</ol>
+</div>
+<picture><source media="(max-width:760px)" srcset="assets/mobile.svg"><img src="assets/integration.svg" alt="Web 控制台和应用通过 AG-UI 接入 Buildify Agent Console，再由 ACP 调用 Codex、Claude Code 或 Qwen Code，分别完成代码审查、故障排查和文档编写。"></picture>
+</div></article>
+<section id=demo><b>01　/　CONSOLE</b><h2>在控制台创建和调试 Agent</h2><div id=tabs></div><button id=preview aria-label="放大截图"><img id=screen src="assets/home.png" alt="Agent 管理"></button><p id=caption></p>
+<div class="guide">
+<details><summary>如何使用自己的模型服务？</summary>在「模型服务商」选择协议，填写服务地址和密钥。新建或编辑 Agent 时，选择该服务商和兼容的模型。</details>
+<details><summary>如何通过 API 调用 Agent？</summary>在「API 密钥」中创建密钥，按「接口文档」中的示例获取 Agent ID。用密钥进行身份验证，向 <code>POST /ag-ui</code> 发送请求，在 <code>forwardedProps.agentId</code> 中指定要调用的 Agent。</details>
+<details><summary>Agent 能访问哪些文件？数据会发到哪里？</summary>引擎能访问的文件取决于当前用户的权限和引擎自身的限制。Agent Console 默认只接受本机连接，不提供额外沙箱。使用云端模型时，请求内容会发送给模型服务商。</details>
+</div></section>
+<section id=engines><b>02　/　ENGINES</b><h2>支持 14 种本地引擎</h2><p>只需安装并登录你要使用的引擎。Agent Console 会检测本机的命令行工具（CLI）。下方列出启动命令和支持的模型服务协议。</p><div id=grid></div></section>
+<section id="arch">
+<b>03　/　ARCHITECTURE</b>
+<h2>同一款引擎，能搭配哪些模型？</h2>
+<p>引擎（Harness）负责管理对话和调用工具，模型负责推理和生成回复。选择一个任务示例，再切换引擎或模型，查看 Agent 配置和调用流程如何变化。</p>
+<div class="composer">
+<div class="presets" role="group" aria-label="示例配置"></div>
+<div class="recipe">
+<label>01　引擎<img id="engineIcon" alt=""><select id="harness" aria-label="选择引擎"></select><span>本地 Harness</span></label>
+<div>＋</div>
+<label>02　模型<img id="modelIcon" alt=""><select id="model" aria-label="选择模型"></select><span id="protocol"></span></label>
+<div>＋</div>
+<label>03　任务与工具<svg viewBox="0 0 32 32" fill="none" stroke="#087569" stroke-width="2.4" aria-hidden="true"><path d="M4 8h24M4 16h24M4 24h24"/><g fill="white"><circle cx="11" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="13" cy="24" r="3"/></g></svg><select id="task" aria-label="选择任务"></select><span id="tools"></span></label>
+<div>＝</div>
+<div class="result" aria-live="polite"><small>Agent 配置预览</small><h3 id="role"></h3><div id="pair"></div><div id="goal"></div></div>
+</div>
+<span id="note"></span>
+</div>
+<h3 class="routeTitle">应用如何调用这个 Agent？</h3>
+<div class="route">
+<div>控制台或应用<span>指定 agentId</span></div><strong>AG-UI</strong>
+<div>Agent Console<span>加载配置 · 管理会话</span></div><strong>ACP</strong>
+<div id="runtime"></div><strong id="transport"></strong><div id="inference"></div>
+</div>
+<div class="back">Agent Console 通过 SSE 将引擎返回的模型回复、工具调用和权限请求实时传回应用。</div>
+<div class=cols><div><h3>切换 Agent</h3>在控制台保存多个 Agent 后，应用只需更换请求中的 Agent ID，就能切换任务，无需为每个引擎单独开发接口。</div><div><h3>按任务配置工具</h3>两个 Agent 可以共用引擎和模型。给代码审查助手配置检查清单，给故障排查助手接入日志查询服务。</div><div><h3>继续上次对话</h3>会话仍在运行时，沿用 threadId 即可继续对话。引擎进程退出后，可用 historyId 将新回复追加到本地的原聊天记录。</div></div>
+</section>
+</main>
+<footer><img src="assets/logo-full.svg" alt="Buildify" width="116"><a href="assets/buildify-agent-console.png" download>下载产品介绍图 ↓</a><a href="assets/LICENSE">MIT License</a> <a href="#">返回顶部 ↑</a></footer>
+<dialog><button aria-label="关闭">×</button><img alt="控制台大图"></dialog>
+<script src="site.js?v=console-101"></script><script src="architecture.js"></script></html>

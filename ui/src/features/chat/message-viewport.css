@@ -1,0 +1,4 @@
+.message-pane{position:relative;display:flex;flex:1;min-height:0}
+.message-pane .viewport{min-width:0;overscroll-behavior:contain;overflow-anchor:none}
+.message-body{display:flow-root}
+.message-pane .jump-latest{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;gap:6px;border-radius:20px;padding:6px 13px;color:var(--accent);font-size:12px;box-shadow:0 3px 15px #26204f1a}
