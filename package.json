@@ -44,6 +44,12 @@
   },
   "files": [
     "README.md",
+    "docs/assets/buildify-agent-console-en.png",
+    "docs/assets/integration-en.svg",
+    "docs/assets/home-en.png",
+    "docs/assets/create-en.png",
+    "docs/assets/api-en.png",
+    "docs/assets/engines-en.png",
     "cli.js",
     "src/runtime/service.js",
     "src/runtime/listen.js",

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import {parseArgs} from 'node:util'
-import {homedir} from 'node:os'
 import {join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {closeSync,existsSync,fstatSync,mkdirSync,openSync,realpathSync,readFileSync,readSync,statSync} from 'node:fs'
@@ -61,7 +60,7 @@ async function main(){
  if(v.version)return console.log(version)
  if(v.help||!command||command==='help')return console.log(help(version))
  if(positionals.length!==1||!['start','stop','run','status','restart','logs','engines'].includes(command))throw Error(tr('未知命令，请运行 buildify-agent-console --help'))
- const dir=resolve(v['data-dir']||process.env.AGENT_STUDIO_HOME||join(homedir(),'.agent-studio'))
+ const dir=resolve(v['data-dir']||process.env.AGENT_STUDIO_HOME||'agent-console')
  const log=join(dir,'service.log')
  if(command==='logs')return logs(log)
  const previous=status(dir)

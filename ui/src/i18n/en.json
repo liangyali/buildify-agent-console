@@ -456,7 +456,7 @@
   "输入 API Key": "Enter API key",
   "凭证在本地加密保存。更换地址或认证头需重新输入。仅授权可信引擎。": "Encrypted locally. Re-enter if the endpoint or header changes. Only authorize trusted engines.",
   "确认通过 HTTP 明文发送凭证，建议改用 HTTPS": "I agree to send credentials in clear text over HTTP. HTTPS is recommended.",
-  "本地命令和环境变量由 .agent-studio/commands.json 管理。测试会启动所选命令。": "Manage commands and environment in .agent-studio/commands.json. Testing starts the selected command.",
+  "本地命令和环境变量由 agent-console/commands.json 管理。测试会启动所选命令。": "Manage commands and environment in agent-console/commands.json. Testing starts the selected command.",
   "正在测试…": "Testing…",
   "测试连接": "Test connection",
   "仅握手并查询工具，不执行工具。": "Handshake and tool discovery only. No tools run.",

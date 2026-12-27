@@ -33,7 +33,7 @@ export async function readPackage(bytes){
    if(parts.some(p=>!p||p==='.'||p==='..'||/[:\\\x00-\x1f\x7f]/.test(p))||path.length>320||parts.length>18)
     reject('包内存在无效路径或目录层级过深')
    if(dir||parts.includes('__MACOSX')||parts.at(-1)==='.DS_Store'||parts.at(-1).startsWith('._'))continue
-   if(parts.some(p=>/^(\.git|\.env(?:\..*)?|node_modules|\.agent-studio|\.ssh)$/i.test(p)))reject('请移除环境文件、私有配置或依赖目录后重新打包')
+   if(parts.some(p=>/^(\.git|\.env(?:\..*)?|node_modules|\.agent-studio|agent-console|\.ssh)$/i.test(p)))reject('请移除环境文件、私有配置或依赖目录后重新打包')
    if(seen.has(path.toLowerCase()))reject('包内存在重复路径')
    seen.add(path.toLowerCase())
    if(files.size>=200||entry.uncompressedSize>16*1024*1024-total)reject('解压后最多 200 个文件、16 MiB')

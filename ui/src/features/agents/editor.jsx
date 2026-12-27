@@ -131,7 +131,7 @@ function McpSettings({a,change,db,input}){
  <small>{tr("凭证在本地加密保存。更换地址或认证头需重新输入。仅授权可信引擎。")}</small>
  {insecure&&<label className="insecure"><input type="checkbox" checked={!!a.allowInsecure} onChange={e=>change({allowInsecure:e.target.checked})}/>{tr("确认通过 HTTP 明文发送凭证，建议改用 HTTPS")}</label>}
  </>}
- </section></>:<small>{tr("本地命令和环境变量由 .agent-studio/commands.json 管理。测试会启动所选命令。")}</small>}
+ </section></>:<small>{tr("本地命令和环境变量由 agent-console/commands.json 管理。测试会启动所选命令。")}</small>}
  <div className="row"><button type="button" disabled={testing||(!a.commandId&&!a.url)} onClick={test}><Plug/>{testing?tr("正在测试…"):tr("测试连接")}</button>
  <small>{tr("仅握手并查询工具，不执行工具。")}</small></div>
  {result?.draft===a&&<div className="probeResult" role={result.failed?'alert':'status'}>{result.text}</div>}

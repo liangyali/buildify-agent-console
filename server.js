@@ -421,5 +421,5 @@ export function createStudioServer(dir){
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const {serve}=await import('./src/runtime/service.js')
-  await serve(resolve(import.meta.dirname,'.agent-studio'),Number(process.env.PORT||8787),createStudioServer)
+  await serve(resolve(import.meta.dirname,'agent-console'),Number(process.env.PORT||8787),createStudioServer)
 }
