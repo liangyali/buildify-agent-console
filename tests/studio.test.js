@@ -26,6 +26,7 @@ test('persist profiles, restrict management, deliver instructions and detach sta
     return {status,data:data.startsWith('data:')?data:JSON.parse(data)}
   }
   assert.equal((await call('/api/studio',null,'GET','other')).status,401)
+  assert.deepEqual((await call('/api/studio')).data.agents,[])
   const savedKey=(await call('/api/studio/agents',{name:'DSH Key',engine:'dsh',apiKey:'fake-stored'})).data
   const message={threadId:'key-test',runId:'one',forwardedProps:{agentId:savedKey.agentId},messages:[{role:'user',content:'expect-fake-stored'}]}
   assert.match((await call('/ag-ui',message)).data,/RUN_FINISHED/)

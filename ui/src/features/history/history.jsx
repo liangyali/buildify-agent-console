@@ -19,7 +19,7 @@ export function Turn({item}){
   <div className="reply">
    <div className="by"><EngineName name={item.engine}/><small>{item.model||tr("默认模型")}</small></div>
    <div className="bubble">{replyParts(item.answer||'',item.activity).map((part,i)=>part.type==='text'
-    ?<SavedReply key={i} text={part.text}/>:<Activity key={i} items={part.data} running={item.status==='running'}/>)}</div>
+    ?<SavedReply key={i} text={part.text} structured/>:<Activity key={i} items={part.data} running={item.status==='running'}/>)}</div>
    {item.status!=='running'&&<Usage usage={item.usage}/>}
    {item.status!=='completed'?<small className={'turn-status '+item.status}>{states[item.status]}{item.status==='failed'&&item.error?' · '+tr(item.error==='Model API HTTP 402'?'模型服务 HTTP 402 · 请检查服务商账户余额、用量上限和模型订阅':item.error):''}</small>:!item.answer&&<small>{tr("本轮没有文本输出")}</small>}
   </div>

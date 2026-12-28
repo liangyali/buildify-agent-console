@@ -38,6 +38,8 @@ test('attachments stay private, preserve block order and follow history deletion
  const admin={cookie:setupResult['Set-Cookie'].split(';')[0],'x-studio':'1'}
  const key=async name=>({'x-api-key':(await call(path+'/keys',admin,{action:'create',name,days:7})).data.secret})
  const a=await key('a'),b=await key('b')
+ const {agentId:codexId}=(await call('/api/studio/agents',admin,{name:'代码',engine:'codex'})).data
+ const {agentId:dshId}=(await call('/api/studio/agents',admin,{name:'研究',engine:'dsh'})).data
  const upload=await call('/api/files',{...a,'content-type':'image/png','x-file-name':encodeURIComponent('图片.png')},png)
  assert.equal(upload.status,201)
  const {fileId}=upload.data
@@ -57,7 +59,7 @@ test('attachments stay private, preserve block order and follow history deletion
  assert.deepEqual((await call(url,a)).data,png)
  assert.equal((await call(url,b)).status,404)
  assert.equal((await call(url,b,null,'DELETE')).status,404)
- const base={threadId:'demo',runId:'one',forwardedProps:{agentId:'agt_codex'}}
+ const base={threadId:'demo',runId:'one',forwardedProps:{agentId:codexId}}
  const caps=(await call('/ag-ui/options',a,base)).data.promptCapabilities
  assert.deepEqual(caps,{image:true,audio:true})
  const content=[{type:'text',text:'start'},{type:'image',url:preview},{type:'text',text:'end'}]
@@ -68,12 +70,12 @@ test('attachments stay private, preserve block order and follow history deletion
  assert.deepEqual((await call(preview,sameSite)).data,png)
  assert.equal((await call(preview,{...sameSite,'sec-fetch-site':'cross-site'})).status,401)
  assert.equal((await call(preview,b)).status,404)
- const history='/api/studio/agents/agt_codex/history/'+turn['X-Session-Id']
+ const history='/api/studio/agents/'+codexId+'/history/'+turn['X-Session-Id']
  assert.deepEqual((await call(history,admin)).data.items[0].attachments,[{fileId,url:preview,name:'图片.png',mimeType:'image/png',size:png.length}])
  assert.equal((await call(history,admin,null,'DELETE')).status,200)
  assert.equal((await call(url,a)).status,404)
  assert.equal((await call(preview,sameSite)).status,404)
- const unsupported=await call('/ag-ui',b,{...input,forwardedProps:{agentId:'agt_dsh'},messages:[{role:'user',content:[{type:'image',mimeType:'image/png',data:png.toString('base64')}]}]})
+ const unsupported=await call('/ag-ui',b,{...input,forwardedProps:{agentId:dshId},messages:[{role:'user',content:[{type:'image',mimeType:'image/png',data:png.toString('base64')}]}]})
  assert.match(unsupported.data,/RUN_ERROR.*图片/)
  const text=await call('/api/files',{...a,'content-type':'text/plain'},Buffer.from('local file'))
  assert.equal((await call('/api/files/'+text.data.fileId,a,null,'DELETE')).status,204)
@@ -127,7 +129,8 @@ test('cold Studio continuation requests approval before reusing a saved image, i
  const call=setup(t,dir)
  const setupResult=await call('/api/studio/access/setup',{'x-studio':'1'},{user:'tester',password:'only-test-12345'})
  const admin={cookie:setupResult['Set-Cookie'].split(';')[0],'x-studio':'1'}
- const base={threadId:'image',forwardedProps:{agentId:'agt_codex'},background:true}
+ const {agentId:codexId}=(await call('/api/studio/agents',admin,{name:'代码',engine:'codex'})).data
+ const base={threadId:'image',forwardedProps:{agentId:codexId},background:true}
  const send=(content,runId,historyId)=>call('/ag-ui',admin,{...base,runId,historyId,messages:[{role:'user',content}]})
  const first=await send([{type:'text',text:'提取图片信息'},{type:'image',name:'test.png',mimeType:'image/png',data:png.toString('base64')}],'one')
  const id=first['X-Session-Id']
@@ -138,12 +141,12 @@ test('cold Studio continuation requests approval before reusing a saved image, i
   const error='Warning: Model metadata for test not found.\n\n'+JSON.stringify({type:'error',status:400,error:{code:'model_not_found'}})
   db.prepare('UPDATE turns SET answer=? WHERE conversation=?').run(error,id)
   db.prepare(`INSERT INTO turns(owner,conversation,threadId,runId,engine,started,question,answer,status)
-    VALUES(?,?,?,?,?,?,?,?,?)`).run('agents/agt_codex',id,'image','aborted','codex',Date.now(),'继续','错误的任务方向','cancelled')
+    VALUES(?,?,?,?,?,?,?,?,?)`).run('agents/'+codexId,id,'image','aborted','codex',Date.now(),'继续','错误的任务方向','cancelled')
  }finally{db.close()}
  const check=await send('继续','retry',id)
  assert.equal(check.status,409)
  assert.equal(check.data.resumeFiles[0].name,'test.png')
- const path='/api/studio/agents/agt_codex/history/'+id
+ const path='/api/studio/agents/'+codexId+'/history/'+id
  assert.equal((await call(path,admin)).data.items.length,2)
  const retry=await send([{type:'text',text:'继续'},{type:'file',fileId:check.data.resumeFiles[0].fileId}],'retry',id)
  assert.equal(retry['X-Session-Id'],id)

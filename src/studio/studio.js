@@ -60,16 +60,8 @@ function portrait(icon,engine){
   throw Error('请选择有效的图标')
 }
 
-function initial(engines) {
-  const seeds=[
-    ['codex','代码助手','编写代码、排查错误，给出可验证的修改建议。'],
-    ['dsh','研究助手','梳理复杂问题，提炼关键结论并标明不确定性。'],
-    ['workbuddy','办公助手','整理会议记录，撰写文档并提取待办事项。']
-  ]
-  return {skills:[],mcp:[],groups:[],agents:seeds.filter(([engine])=>Object.hasOwn(engines,engine)).map(([engine,name,description])=>({
-    agentId:'agt_'+engine,icon:defaults[engine],name,description,engine,prompt:description,skills:[],mcp:[],enabled:true,
-    model:'',reasoning_effort:'',collaboration_mode:''
-  }))}
+function initial() {
+  return {skills:[],mcp:[],groups:[],agents:[]}
 }
 
 function value(x,max=128,required=false){
@@ -90,7 +82,7 @@ export function studio(file, engines, invalidate, commands={}, history, sessionL
   function agentKey(a){
     if(a?.engine==='dsh'&&a.sealedKey)return store.open(a.sealedKey,keyContext(a.agentId))
   }
-  let db=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):initial(engines)
+  let db=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):initial()
   db.providers??=[]
   delete db.groups
   const providers=providerStore(store,()=>db,save,invalidate)

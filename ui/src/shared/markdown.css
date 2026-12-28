@@ -33,12 +33,15 @@
 .md-reply .md-code-bar button{color:#e2e4fa;background:transparent;gap:5px;font:12px/20px system-ui}
 .md-reply .md-code-bar button:hover{background:#ffffff18;color:white}
 .md-code pre{margin:0;padding:14px 16px;overflow:auto;white-space:pre;tab-size:2;font:inherit;line-height:1.55}
-.md-code :is(.hljs-string,.hljs-addition,.hljs-attr){color:#a7e6bd}
-.md-code :is(.hljs-keyword,.hljs-selector-tag,.hljs-literal){color:#d3afff}
-.md-code :is(.hljs-title,.hljs-name,.hljs-built_in){color:#8acbff}
-.md-code :is(.hljs-variable,.hljs-number,.hljs-type,.hljs-attribute){color:#ffd090}
-.md-code :is(.hljs-comment,.hljs-quote){color:#a3a8c1;font-style:italic}
+.md-code :is(.hljs-string,.hljs-addition,.hljs-template-variable){color:#a7e6bd}
+.md-code :is(.hljs-keyword,.hljs-selector-tag,.hljs-literal,.hljs-doctag,.hljs-meta .hljs-keyword){color:#d3afff}
+.md-code :is(.hljs-title,.hljs-name,.hljs-built_in,.hljs-section,.hljs-selector-id,.hljs-attr){color:#8acbff}
+.md-code :is(.hljs-variable,.hljs-number,.hljs-type,.hljs-attribute,.hljs-symbol,.hljs-bullet,.hljs-selector-class,.hljs-selector-attr){color:#ffd090}
+.md-code :is(.hljs-comment,.hljs-quote,.hljs-meta){color:#a3a8c1;font-style:italic}
 .md-code :is(.hljs-deletion,.hljs-regexp){color:#ff9daa}
+.md-code :is(.hljs-punctuation,.hljs-params,.hljs-subst,.hljs-operator){color:#e3e6fb}
+.md-code .hljs-emphasis{font-style:italic}
+.md-code .hljs-strong{font-weight:650}
 .md-reply>:first-child,.md-reply blockquote>:first-child{margin-top:0}
 .md-reply>:last-child,.md-reply blockquote>:last-child{margin-bottom:0}
 .reply .bubble+.aui-action-bar-root,.reply .bubble+div{margin-top:6px}

@@ -54,7 +54,7 @@ test('administrator setup, cookie, password change and logout',async t=>{
 test('API key scope, expiry, persistence, disable and revocation',async t=>{
  const {call,restart,file}=workspace(t)
  let admin=session(await call(path+'/setup',account))
- const agentId=(await call('/api/agents',null,admin)).data.agents[0].agentId
+ const agentId=(await call('/api/studio/agents',{name:'Scoped',engine:'codex'},admin)).data.agentId
  const keys=path+'/keys'
  const {data:k}=await call(keys,{action:'create',agentId,days:7,name:'integration'},admin)
  const headers={authorization:'Bearer '+k.secret}
@@ -85,7 +85,7 @@ test('API key scope, expiry, persistence, disable and revocation',async t=>{
 test('interactive API decisions require the issuing key and a live, explicit grant',async t=>{
  const {call}=workspace(t)
  const admin=session(await call(path+'/setup',account))
- const agentId=(await call('/api/agents',null,admin)).data.agents[0].agentId
+ const agentId=(await call('/api/studio/agents',{name:'Approve',engine:'codex'},admin)).data.agentId
  const keys=path+'/keys'
  const create=async(name,canApprove)=>(await call(keys,{action:'create',agentId,days:7,name,canApprove},admin)).data
  const key=await create('primary')
@@ -126,7 +126,7 @@ test('interactive API decisions require the issuing key and a live, explicit gra
 test('permissionMode is per turn and never selects permanent authorization',async t=>{
  const {call}=workspace(t)
  const admin=session(await call(path+'/setup',account))
- const agentId=(await call('/api/agents',null,admin)).data.agents[0].agentId
+ const agentId=(await call('/api/studio/agents',{name:'Mode',engine:'codex'},admin)).data.agentId
  const keys=path+'/keys'
  const {data:key}=await call(keys,{action:'create',agentId,days:7,name:'test',canApprove:true},admin)
  const headers={'x-api-key':key.secret}
@@ -173,7 +173,8 @@ test('Agent concurrency spans keys, preserves live turns on edits and releases i
  assert.equal(blocked.status,429)
  assert.equal(blocked.data.code,'AGENT_CONCURRENCY_LIMIT')
  assert.equal(blocked.data.active,2)
- assert.equal((await run(admin,'other','hello',{agentId:'agt_codex'})).status,200)
+ const other=(await call(url,{engine:'codex',name:'Other'},admin)).data.agentId
+ assert.equal((await run(admin,'other','hello',{agentId:other})).status,200)
  assert.equal((await edit(1)).status,200)
  assert.equal((await run(admin,'new')).data.active,2)
  await cancel(a)

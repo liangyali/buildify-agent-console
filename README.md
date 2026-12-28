@@ -81,11 +81,11 @@ For offline installation, run these commands from the directory containing the t
 
 ```sh
 # macOS
-npm install -g --offline ./buildify-agent-console-1.0.1.tgz
+npm install -g --offline ./buildify-agent-console-1.0.2.tgz
 buildify-agent-console start
 
 # Windows PowerShell
-npm.cmd install -g --offline .\buildify-agent-console-1.0.1.tgz
+npm.cmd install -g --offline .\buildify-agent-console-1.0.2.tgz
 buildify-agent-console.cmd start
 ```
 
@@ -156,7 +156,7 @@ curl -sS -H "Authorization: Bearer $BRIDGE_TOKEN" \
 curl -N -H "Authorization: Bearer $BRIDGE_TOKEN" \
   -H 'Content-Type: application/json' \
   http://127.0.0.1:8787/ag-ui \
-  -d '{"threadId":"demo","runId":"r1","messages":[{"id":"u1","role":"user","content":"Introduce yourself"}],"forwardedProps":{"agentId":"agt_codex"}}'
+  -d '{"threadId":"demo","runId":"r1","messages":[{"id":"u1","role":"user","content":"Introduce yourself"}],"forwardedProps":{"agentId":"agt_your_agent_id"}}'
 ```
 
 | Path | Purpose |

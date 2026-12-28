@@ -36,7 +36,7 @@
     "install:files": "npm ci --prefix adapters/files --ignore-scripts --no-audit --no-fund",
     "test:provider": "node tools/provider-smoke.js"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Agent Console · Local AG-UI to ACP bridge and dashboard",
   "license": "MIT",
   "bin": {
